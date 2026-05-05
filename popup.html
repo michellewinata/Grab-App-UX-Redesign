@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Challenge Accepted Popup</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 932px; /* iPhone 14 Pro Max height */
+      width: 430px;  /* iPhone 14 Pro Max width */
+      margin: auto;
+      border: 1px solid #ccc;
+      border-radius: 20px;
+    }
+
+    .popup {
+      background: white;
+      width: 90%;
+      padding: 24px;
+      border-radius: 24px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      animation: popupIn 0.4s ease;
+    }
+
+    .popup h1 {
+      font-size: 28px;
+      color: #00b14f;
+      margin-bottom: 12px;
+    }
+
+    .popup p {
+      font-size: 16px;
+      color: #333;
+      margin-bottom: 24px;
+    }
+
+    .popup button {
+      background-color: #00b14f;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .popup button:hover {
+      background-color: #009e46;
+    }
+
+    @keyframes popupIn {
+      from {
+        transform: scale(0.9);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="popup">
+    <h1>Challenge Accepted</h1>
+    <p>You’ve joined the Grab Challenge! Let’s get going.</p>
+    <a href="grabproject.html" style="text-decoration: none;">
+  <button style="background-color: #00b14f; color: white; border: none; padding: 12px 20px; border-radius: 12px; font-size: 16px; cursor: pointer;">
+    Got it
+  </button>
+</a>
+  </div>
+</body>
+</html>

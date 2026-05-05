@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=430, user-scalable=no">
+    <title>Delivery Status</title>
+    <script src="javascript/grabprojectjs.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 932px;
+            width: 430px; 
+            margin: auto;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .app-wrapper {
+            width: 430px;
+            height: 932px;
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 20px;
+            padding-bottom: 80px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+
+            scrollbar-width: none;
+        }
+
+        .container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .status-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .status-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .status-subtitle {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .status-progress {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .progress-line {
+            flex: 1;
+            height: 2px;
+            background-color: #518600;
+        }
+
+        .driver-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .driver-info img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+        }
+
+        .driver-info div {
+            flex: 1;
+            font-size: 14px;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        .driver-contact {
+            display: flex;
+            gap: 10px;
+        }
+
+        .driver-contact button {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #00c853;
+            background-color: white;
+            color: #00c853;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .driver-contact button:hover {
+            background-color: #00c853;
+            color: white;
+        }
+
+        .promo-section {
+            background-color: white;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .promo-section img {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .promo-title {
+            flex: 1;
+            font-size: 14px;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        .promo-title a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .tip-selection {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .tip-selection h3 {
+            font-size: 16px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .tip-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tip-button {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            background-color: white;
+            color: #333;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tip-button:hover, .tip-button.selected {
+            border-color: #00c853;
+            background-color: #f0f8f0;
+            color: #00c853;
+        }
+
+        .confirm-tip-button {
+            width: 100%;
+            padding: 15px;
+            background-color: #00c853;
+            color: white;
+            text-align: center;
+            font-size: 16px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .confirm-tip-button:hover {
+            background-color: #00a043;
+        }
+
+        .payment-summary {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .restaurant-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .restaurant-header img {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .restaurant-header h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .info-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+            margin-bottom: 15px;
+        }
+
+        .info-section span {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .info-section img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .payment-summary-ovo {
+            margin-bottom: 15px;
+        }
+
+        .cancel-button-ovo, .cancel-button {
+            width: 100%;
+            padding: 12px;
+            background-color: #f5f5f5;
+            border: 1px solid #e0e0e0;
+            color: #333;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        .cancel-button-ovo:hover, .cancel-button:hover {
+            background-color: #e0e0e0;
+        }
+
+        .dropdown-two-ovo, .dropdown-two {
+            display: none;
+            background-color: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-top: 5px;
+            overflow: hidden;
+        }
+
+        .dropdown-two-ovo button, .dropdown-two button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: white;
+            text-align: left;
+            font-size: 14px;
+            cursor: pointer;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .dropdown-two-ovo button:last-child, .dropdown-two button:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-two-ovo button:hover, .dropdown-two button:hover {
+            background-color: #f5f5f5;
+        }
+
+        .cancel-message-ovo, .cancel-message {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #ffc8c8;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .total-section {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .total-section p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .total-price {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .order-summary {
+            padding: 12px 0;
+            color: #007bff;
+            font-size: 14px;
+            cursor: pointer;
+            border-bottom: 1px solid #e0e0e0;
+            margin-bottom: 15px;
+        }
+
+        .location-section {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .location-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .location-item img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .location-item p {
+            font-size: 14px;
+            color: #333;
+        }
+
+        .navigation-menu {
+            display: flex;
+            justify-content: space-around;
+            background-color: white;
+            padding: 10px 0;
+            box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.1);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .nav-item {
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .nav-item img {
+            width: 24px;
+            height: 24px;
+            transition: transform 0.2s;
+        }
+
+        .nav-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .nav-item p {
+            margin: 4px 0 0;
+            font-size: 12px;
+            color: #000000;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-wrapper">
+        <div class="container">
+            <div class="status-card">
+                <div class="status-title">Arrived at 13:05</div>
+                <div class="status-subtitle">On time · Look forward to delighting you again.</div>
+                
+                <div class="status-progress">
+                    <img src="https://img.icons8.com/?size=100&id=fq8rSjA5QjgV&format=png&color=518600" alt="Start" width="32">
+                    <div class="progress-line"></div>
+                    <img src="https://img.icons8.com/?size=100&id=20412&format=png&color=518600" alt="Food" width="32">
+                    <div class="progress-line"></div>
+                    <img src="https://img.icons8.com/?size=100&id=9334&format=png&color=518600" alt="Bike" width="32">
+                    <div class="progress-line"></div>
+                    <img src="https://img.icons8.com/?size=100&id=2797&format=png&color=518600" alt="Home" width="32">
+                </div>
+            </div>
+
+            <div class="status-card">
+                <div class="driver-info">
+                    <img src="https://img.icons8.com/?size=100&id=7820&format=png&color=000000" alt="Driver">
+                    <div>
+                        <div>Samsul <span style="color: rgb(220, 188, 4);">&#9733; 5.00</span><br>Honda Beat 110 · B 2028 BNS</div>
+                    </div>
+                </div>
+                <div class="driver-contact">
+                    <button>Chat with your driver</button>
+                    <button>Call</button>
+                </div>
+            </div>
+
+            <div class="promo-section">
+                <img src="images/promo.png" alt="Promo">
+                <div class="promo-title">
+                    Nikmati Promo Dine Out Spesial di Sailendra<br>
+                    <a href="#">Beli Voucher Sekarang!</a>
+                </div>
+            </div>
+
+            <div class="tip-selection">
+                <h3>Show your appreciation by adding a tip. 100% of the tip goes to drivers.</h3>
+                <div class="tip-buttons">
+                    <div class="tip-button" onclick="selectTip(this)">Rp2.000</div>
+                    <div class="tip-button" onclick="selectTip(this)">Rp5.000</div>
+                    <div class="tip-button" onclick="selectTip(this)">Rp10.000</div>
+                    <div class="tip-button" onclick="selectTip(this)">Rp20.000</div>
+                    <div class="tip-button" onclick="selectTip(this)">Rp30.000</div>
+                    <div class="tip-button" onclick="selectTip(this)">Rp50.000</div>
+                </div>
+                <button class="confirm-tip-button">Confirm Tip</button>
+            </div>
+
+            <div class="payment-summary">
+                <div class="restaurant-header">
+                    <img src="images/ayampakgendut.jpg" alt="Ayam Pak Gendut - Gading Serpong" style="border-radius: 30px;">
+                    <h3>Ayam Pak Gendut - Gading Serpong</h3>
+                </div>
+                
+                <div class="info-section">
+                    <span>Add to favourites for quick access.</span>
+                    <img src="https://img.icons8.com/?size=100&id=CDX3UwscuB9X&format=png&color=000000">
+                </div>
+
+                <div class="payment-summary-ovo">
+                    <button class="cancel-button-ovo" onclick="toggleDropdownovo()">Change Payment Method</button>
+
+                    <div class="dropdown-two-ovo" id="cancelDropdownovo">
+                        <button onclick="cancelOrderovo('OVO')">OVO</button>
+                        <button onclick="cancelOrderovo('Cash')">Cash</button>
+                        <button onclick="cancelOrderovo('Credit/Debit')">Credit/Debit</button>
+                        <button onclick="cancelOrderovo('OVO Points')">OVO Points</button>
+                    </div>
+
+                    <div class="cancel-message-ovo" id="cancelMessageovo">
+                        Payment Method: <span id="cancelReasonovo"></span>
+                    </div>
+                </div>
+
+                <div class="total-section">
+                    <p>Total</p>
+                    <p class="total-price">Rp70.000 <span style="text-decoration: line-through; color: #888;">75.000</span></p>
+                    <p style="color: green;">Yay, you've saved Rp5.000 🎉</p>
+                </div>
+
+                <div class="order-summary">View order summary &gt;</div>
+
+                <div class="location-section">
+                    <div class="location-item">
+                        <img src="https://img.icons8.com/?size=100&id=X5vZUCISIoxE&format=png&color=E78B02" alt="Location Icon">
+                        <p>Ayam Pak Gendut - Gading Serpong</p>
+                    </div>
+                    <div class="location-item">
+                        <img src="https://img.icons8.com/?size=100&id=X5vZUCISIoxE&format=png&color=228BE6" alt="Location Icon">
+                        <p>Binus University Alam Sutera</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="payment-summary">
+                <button class="cancel-button" onclick="toggleDropdown()">Cancel Order</button>
+
+                <div class="dropdown-two" id="cancelDropdown">
+                    <button onclick="cancelOrder('I ordered the wrong item')">I ordered the wrong item</button>
+                    <button onclick="cancelOrder('The restaurant is closed')">The restaurant is closed</button>
+                    <button onclick="cancelOrder('Driver is not moving')">Driver is not moving</button>
+                    <button onclick="cancelOrder('The order is taking too long to confirm')">The order is taking too long to confirm</button>
+                    <button onclick="cancelOrder('I put the wrong delivery address')">I put the wrong delivery address</button>
+                </div>
+
+                <div class="cancel-message" id="cancelMessage">
+                    Cancelled because: <span id="cancelReason"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation-menu">
+            <div class="nav-item" onclick="window.location.href='grabproject.html'">
+                <img src="https://img.icons8.com/?size=100&id=2797&format=png&color=1A1A1A" alt="Home">
+                <p>Home</p>
+            </div>
+            <div class="nav-item">
+                <img src="https://img.icons8.com/ios-filled/50/activity-grid-2.png" alt="Activity">
+                <p>Activity</p>
+            </div>
+            <div class="nav-item">
+                <img src="https://img.icons8.com/ios-filled/50/us-dollar--v1.png" alt="Payment">
+                <p>Payment</p>
+            </div>
+            <div class="nav-item">
+                <img src="https://img.icons8.com/ios-filled/50/chat-message.png" alt="Messages">
+                <p>Messages</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

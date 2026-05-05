@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Delivery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 932px;
+            width: 430px; 
+            margin: auto;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .phone-container {
+            width: 100%;
+            height: 100%;
+            background-color: #fff;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .food-detail {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            padding-bottom: 100px;
+        }
+
+        .food-detail img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .food-info {
+            margin-bottom: 25px;
+        }
+
+        .food-info h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .food-info p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .price span {
+            font-size: 20px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 2px;
+        }
+
+        .price p {
+            font-size: 12px;
+            color: #888;
+            margin: 0;
+        }
+
+        .options-section {
+            background-color: #fff;
+        }
+
+        .options-section h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .options-section h3:first-child {
+            margin-top: 0;
+        }
+
+        .optional {
+            font-size: 12px;
+            color: #888;
+            font-weight: 400;
+        }
+
+        .checkbox {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+            position: relative;
+        }
+
+        .checkbox:last-of-type {
+            border-bottom: none;
+        }
+
+        .checkbox input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            accent-color: #00A859;
+            cursor: pointer;
+        }
+
+        .checkbox input[type="checkbox"]:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .checkbox label {
+            flex: 1;
+            font-size: 14px;
+            color: #333;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .checkbox.unavailable label {
+            color: #999;
+            cursor: not-allowed;
+        }
+
+        .price-addon {
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .checkbox.unavailable .price-addon {
+            color: #999;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 80px;
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            resize: vertical;
+            margin-top: 10px;
+            background-color: #fafafa;
+        }
+
+        textarea::placeholder {
+            color: #999;
+        }
+
+        .add-to-basket {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background-color: #00A859;
+            color: white;
+            border: none;
+            padding: 16px 20px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            z-index: 1000;
+        }
+
+        .add-to-basket:hover {
+            background-color: #008a4a;
+        }
+
+        .add-to-basket:active {
+            transform: scale(0.98);
+        }
+
+        /* Hide scrollbar but keep functionality */
+        .food-detail::-webkit-scrollbar {
+            display: none;
+        }
+
+        .food-detail {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="phone-container">
+        <div class="food-detail">
+            <img src="images/ayampakgendut.jpg" alt="Ayam Pak Gendut">
+            <div class="food-info">
+                <h2>Ayam Sambal Kacang</h2>
+                <p>Nasi, Sate Kulit, Tempe, Tahu, Ayam Sambel Kacang</p>
+                <div class="price">
+                    <span>51.710</span>
+                    <p>Base price</p>
+                </div>
+            </div>
+
+            <div class="options-section">
+                <h3>Upgrade Nasi <span class="optional">Optional, max 1</span></h3>
+                <div class="checkbox">
+                    <input type="checkbox" id="nasi-pedas">
+                    <label for="nasi-pedas">Serundeng (Ayam Goreng)<span class="price-addon">+4.588</span></label>
+                </div>
+                <div class="checkbox">
+                    <input type="checkbox" id="nasi-tidak-pedas">
+                    <label for="nasi-tidak-pedas">Es Teh Manis <span class="price-addon">+5.500</span></label>
+                </div>
+
+                <h3>ADDITIONAL <span class="optional">Optional, max 1</span></h3>
+                <div class="checkbox unavailable">
+                    <input type="checkbox" id="condiment" disabled>
+                    <label for="condiment">Add on Condiment Sambal Matah <span class="price-addon">+5.051</span></label>
+                </div>
+
+                <h3>Note to restaurant <span class="optional">Optional</span></h3>
+                <textarea placeholder="Add your request (subject to restaurant's discretion)"></textarea>
+            </div>
+        </div>
+
+        <button class="add-to-basket" onclick="location.href='foodorder.html'">Add to Basket - 56.881 (Incl. tax)</button>
+    </div>
+</body>
+</html>
